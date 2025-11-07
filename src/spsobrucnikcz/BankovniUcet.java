@@ -5,7 +5,7 @@ public class BankovniUcet {
     // 🔒 Zapouzdřené atributy
     private final String cisloUctu;
     private String jmenoMajitele;
-    private double stavUctu; // výchozí hodnota = 0.0
+    protected double stavUctu; // protected = přístupný pro potomky
 
     // 🔧 Konstruktor – nový účet začíná s nulovým stavem
     public BankovniUcet(String cisloUctu, String jmenoMajitele) {
@@ -43,7 +43,7 @@ public class BankovniUcet {
         System.out.println("Stav účtu: " + stavUctu + " Kč");
     }
 
-    // ✅ Gettery – pro bezpečný přístup k datům
+    // ✅ Gettery a Setter
     public String getCisloUctu() {
         return cisloUctu;
     }
@@ -56,7 +56,6 @@ public class BankovniUcet {
         return stavUctu;
     }
 
-    // ✅ Setter – umožní změnit jméno majitele, ale ne číslo účtu
     public void setJmenoMajitele(String noveJmeno) {
         this.jmenoMajitele = noveJmeno;
     }
